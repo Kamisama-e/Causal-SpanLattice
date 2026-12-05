@@ -1,0 +1,41 @@
+seed: 17
+device: auto
+
+model:
+  feature_size: 384
+  span_projection_size: 64
+  effect_projection_size: 48
+  hidden_size: 192
+  scorer_dropout: 0.1
+  distiller_dropout: 0.0
+  max_span_length: 32
+  boundary_radius: 4
+  max_abs_effect: 4.0
+
+optimization:
+  scorer_epochs: 5
+  distiller_epochs: 1
+  calibrator_epochs: 2
+  scorer_learning_rate: 0.001
+  distiller_learning_rate: 0.0003
+  calibrator_learning_rate: 0.02
+  cosine_schedule: true
+  weight_decay: 0.01
+  gradient_accumulation: 8
+  gradient_clip: 1.0
+
+objective:
+  hard_negative_ratio: 4
+  minimum_negatives: 64
+  quality_weight: 0.5
+  ranking_weight: 0.25
+  boundary_weight: 0.25
+  contrast_weight: 1.0
+  background_weight: 0.1
+
+ecli:
+  effect_quantile: 0.75
+  minimum_effect_scale: 0.001
+  temperature: 1.0
+  threshold: 2.0
+  exact_candidate_bonus: 2.0
